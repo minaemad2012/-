@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <title>🧠 لعبة الذكاء المنطقي</title>
+  <style>
+    body {
+      direction: rtl;
+      font-family: 'Cairo', sans-serif;
+      background: #f5f5f5;
+      text-align: center;
+      padding: 30px;
+    }
+
+    h1 {
+      font-size: 26px;
+      color: #333;
+    }
+
+    #question {
+      margin: 20px 0;
+      font-size: 20px;
+    }
+
+    .option {
+      background: #fff;
+      border: 2px solid #ccc;
+      margin: 10px auto;
+      padding: 10px;
+      width: 80%;
+      max-width: 300px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .option:hover {
+      background-color: #e0f7fa;
+    }
+
+    #score {
+      margin-top: 20px;
+      font-size: 18px;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      color: green;
+    }
+
+    @media (max-width: 500px) {
+      .option {
+        font-size: 16px;
+        padding: 8px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🧠 اختبر ذكاءك!</h1>
+  <div id="question">جارٍ تحميل السؤال...</div>
+  <div id="options"></div>
+  <div id="score">✅ إجابات صحيحة: 0 | ❌ أخطاء: 0</div>
+  <div id="result"></div>
+
+  <script>
+    const questions = [
+      {
+        q: "ما هو الرقم التالي في السلسلة: 2، 4، 8، 16، ؟",
+        options: ["20", "32", "18"],
+        correct: 1
+      },
+      {
+        q: "أحمد عمره ضعف عمر أخيه. إذا كان أخوه 5 سنوات، كم عمر أحمد؟",
+        options: ["10", "15", "5"],
+        correct: 0
+      },
+      {
+        q: "أيهم لا ينتمي للمجموعة؟ (تفاحة - موزة - سيارة - برتقالة)",
+        options: ["تفاحة", "سيارة", "برتقالة"],
+        correct: 1
+      },
+      {
+        q: "إذا كانت كل القطط حيوانات، وبعض الحيوانات طيور، فهل كل القطط طيور؟",
+        options: ["نعم", "لا", "ربما"],
+        correct: 1
+      },
+      {
+        q: "رجل لديه 3 أبناء: أحمد، محمد، و...؟",
+        options: ["سالم", "إبراهيم", "لا يمكن معرفة الاسم"],
+        correct: 2
+      },
+    ];
+
+    let current = 0;
+    let correctCount = 0;
+    let wrongCount = 0;
+
+    const qDiv = document.getElementById("question");
+    const optsDiv = document.getElementById("options");
+    const score = document.getElementById("score");
+    const result = document.getElementById("result");
+
+    function loadQuestion() {
+      if (correctCount >= 5) {
+        result.textContent = "🎉 مبروك! نجحت في اللعبة!";
+        return;
+      }
+      if (wrongCount >= 3) {
+        result.textContent = "❌ خسرت! حاول من جديد.";
+        return;
+      }
+
+      const q = questions[current];
+      qDiv.textContent = q.q;
+      optsDiv.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const btn = document.createElement("div");
+        btn.className = "option";
+        btn.textContent = opt;
+        btn.onclick = () => handleAnswer(i);
+        optsDiv.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(index) {
+      const q = questions[current];
+      if (index === q.correct) {
+        correctCount++;
+      } else {
+        wrongCount++;
+      }
+      score.textContent = `✅ إجابات صحيحة: ${correctCount} | ❌ أخطاء: ${wrongCount}`;
+      current = (current + 1) % questions.length;
+      loadQuestion();
+    }
+
+    loadQuestion();
+  </script>
+</body>
+</html>
